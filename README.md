@@ -11,9 +11,8 @@ Statički sajt za prezentaciju klijentu preko GitHub Pages. Nema build koraka.
 - `index.html`: početna (Šangaj Street Food)
 - `kuvanje-na-gajbi/index.html`: stranica Kuvanje na gajbi
 - `hvala.html`: potvrda posle slanja forme
-- `css/styles.css`: glavni stilovi
-- `css/gajba.css`: stilovi samo za Kuvanje na gajbi
-- `js/script.js`: preloader, status otvoreno/zatvoreno, animacije, meni, tabovi, mapa
+- `css/sangaj.css` + `js/sangaj.js`: početna strana (dizajn, animacije, trake, meni, status otvoreno/zatvoreno, mapa)
+- `css/styles.css` + `css/gajba.css` + `js/script.js` + `js/gajba.js`: stranica Kuvanje na gajbi i hvala.html
 - `js/gajba.js`: slanje forme za upit
 - `assets/`: logo, slike jela (`assets/food/01–12`, redom kao u meniju), hero video i ostale slike
 - `.nojekyll`: da GitHub Pages servira fajlove bez obrade

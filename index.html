@@ -8,303 +8,348 @@
 <meta property="og:title" content="Šangaj Street Food | Inđija">
 <meta property="og:description" content="Klopa bez filozofiranja. Dostava samo u Inđiji.">
 <meta property="og:image" content="assets/hero-banner.jpg">
-<meta name="theme-color" content="#0B0A0A">
+<meta name="theme-color" content="#101010">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sangaj.css">
+<script>document.documentElement.classList.add('ss-js');setTimeout(function(){document.documentElement.classList.add('ss-failsafe')},4000);</script>
 </head>
-<body>
+<body class="ss">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ss-palm" viewBox="0 0 200 300">
+    <path d="M103 300C97 236 95 176 103 112" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+    <path d="M103 108C72 84 36 84 4 108C38 94 70 97 103 112Z"/>
+    <path d="M103 108C82 62 52 44 20 44C55 58 80 80 100 113Z"/>
+    <path d="M103 108C106 62 126 30 152 16C131 45 116 76 105 112Z"/>
+    <path d="M103 108C136 77 170 73 198 91C166 86 136 94 105 113Z"/>
+    <path d="M103 108C132 108 162 128 180 164C152 138 129 124 103 115Z"/>
+    <path d="M103 108C80 118 55 143 42 178C62 148 82 130 103 115Z"/>
+  </symbol>
+</svg>
+<a class="ss-skip" href="#meni">Preskoči na meni</a>
 
-<div class="preloader" id="preloader">
-  <div class="pre-glow"></div>
-  <span class="pre-mark">
-    <span class="pre-word">Šangaj</span>
-    <span class="pre-sub">Street Food</span>
-  </span>
-  <span class="pre-bar"><span></span></span>
-</div>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-top">
-    <span class="brand">
-      <span class="brand-word">Šangaj</span>
-      <span class="brand-sub">Street Food</span>
-    </span>
-    <button type="button" class="drawer-close" id="drawerClose" aria-label="Zatvori">×</button>
+<div class="ss-drawer" id="drawer" aria-hidden="true">
+  <div class="ss-drawer-top">
+    <img class="ss-drawer-logo" src="assets/logo-sangaj-tekst.png" alt="Šangaj Street Food" width="640" height="319">
+    <button type="button" class="ss-drawer-close" id="drawerClose" aria-label="Zatvori meni">×</button>
   </div>
-  <nav class="drawer-nav">
-    <a href="#meni" class="yellow">Meni</a>
-    <a href="#baza">Baza</a>
-    <a href="#novi-sad">Novi Sad</a>
-    <a href="kuvanje-na-gajbi/index.html">Kuvanje na gajbi</a>
-    <a href="#kontakt">Kontakt</a>
+  <nav class="ss-drawer-nav" aria-label="Glavna navigacija">
+    <a href="#meni"><span>01</span>Meni</a>
+    <a href="#baza"><span>02</span>Baza</a>
+    <a href="#novi-sad"><span>03</span>Novi Sad</a>
+    <a href="kuvanje-na-gajbi/index.html"><span>04</span>Kuvanje na gajbi</a>
+    <a href="#kontakt"><span>05</span>Kontakt</a>
   </nav>
-  <a class="btn-primary drawer-cta" href="tel:+381628303866">Pozovi · 062 830 3866</a>
+  <a class="ss-btn ss-btn--cyan ss-drawer-cta" href="tel:+381628303866"><span>Pozovi · 062 830 3866</span></a>
 </div>
 
-<section id="pocetna" class="hero">
-  <div class="hero-grid">
-    <div class="hero-video">
-      <video id="heroVideo" src="assets/hero-loop.mp4" muted loop autoplay playsinline preload="auto" poster="assets/hero-banner.jpg"></video>
-      <div class="scrim"></div>
-      <div class="glow"></div>
-      <div class="hero-top">
-        <a class="brand-logo fade-1" href="#pocetna" aria-label="Šangaj Street Food, na početak">
-          <picture>
-            <source srcset="assets/logo-sangaj-tekst.webp" type="image/webp">
-            <img src="assets/logo-sangaj-tekst.png" alt="Šangaj Street Food" width="640" height="319">
-          </picture>
-        </a>
-        <button type="button" class="burger" id="burger" aria-label="Meni"><span></span><span></span><span></span></button>
+<section id="pocetna" class="ss-hero" aria-label="Šangaj Street Food">
+  <header class="ss-nav">
+    <a class="ss-logo" href="#pocetna" aria-label="Šangaj Street Food, na početak">
+      <picture>
+        <source srcset="assets/logo-sangaj-tekst.webp" type="image/webp">
+        <img src="assets/logo-sangaj-tekst.png" alt="Šangaj Street Food" width="640" height="319">
+      </picture>
+    </a>
+    <nav class="ss-nav-links" aria-label="Glavna navigacija">
+      <a href="#meni">Meni</a>
+      <a href="#baza">Baza</a>
+      <a href="#novi-sad">Novi Sad</a>
+      <a href="kuvanje-na-gajbi/index.html">Kuvanje na gajbi</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="ss-nav-call" href="tel:+381628303866">062 830 3866</a>
+    <button type="button" class="ss-burger" id="burger" aria-label="Otvori meni" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="ss-hero-stage">
+    <div class="ss-hero-media">
+      <span class="ss-hero-slab" aria-hidden="true"></span>
+      <svg class="ss-hero-palm ss-hero-palm--a" aria-hidden="true"><use href="#ss-palm"/></svg>
+      <svg class="ss-hero-palm ss-hero-palm--b" aria-hidden="true"><use href="#ss-palm"/></svg>
+      <div class="ss-hero-frame">
+        <video id="heroVideo" src="assets/hero-loop.mp4" muted loop autoplay playsinline preload="auto" poster="assets/hero-banner.jpg"></video>
+        <span class="ss-hero-shade" aria-hidden="true"></span>
+        <button type="button" class="ss-video-toggle" id="videoToggle" aria-pressed="false" aria-label="Pauziraj video"><span class="ss-vt-icon" aria-hidden="true"></span></button>
       </div>
-      <div class="hero-copy">
-        <span class="kicker hero-kicker">Inđija · street food · dostava</span>
-        <h1><span class="l1">Ovde se</span><span class="l2">ne glumi.</span></h1>
-        <p class="hero-lead">Klopa bez filozofiranja. Kućica, roštilj, ekipa i auto koji zna svaku ulicu u Inđiji.</p>
-        <div class="hero-cta">
-          <a class="btn-primary" href="tel:+381628303866">Poruči telefonom</a>
-          <div class="hero-meta">
-            <span class="live"><span class="dot"></span>Dostava samo u Inđiji</span>
-            <span class="open-pill" data-status hidden><span class="open-dot" aria-hidden="true"></span><span class="open-label">Sada otvoreno</span><span class="open-detail"></span></span>
-          </div>
-        </div>
+      <div class="ss-badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="ss-badge-c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#ss-badge-c">ŠANGAJ STREET FOOD • INĐIJA • ŠANGAJ STREET FOOD • INĐIJA •</textPath></text></svg>
+        <svg class="ss-badge-palm"><use href="#ss-palm"/></svg>
       </div>
     </div>
 
-    <div class="hero-tiles">
-      <a href="#meni" class="tile tile-meni">
-        <div class="tile-bg grad"></div><div class="tile-scrim soft"></div>
-        <div class="tile-row"><span><span class="tile-title yellow">Meni</span><span class="tile-sub light">Šta danas ide iz kućice</span></span><span class="arrow">→</span></div>
-      </a>
-      <a href="kuvanje-na-gajbi/index.html" class="tile tile-galerija tile-gajba">
-        <div class="tile-bg gajba-logo"></div><div class="tile-scrim"></div>
-        <div class="tile-row"><span><span class="tile-title">Kuvanje na gajbi</span><span class="tile-sub">Dolazimo kod tebe i kuvamo na licu mesta.</span></span><span class="arrow">→</span></div>
-      </a>
-      <a href="#kontakt" class="tile tile-kontakt">
-        <div class="tile-bg kucica"></div><div class="tile-scrim"></div>
-        <div class="tile-row"><span><span class="tile-title">Kontakt</span><span class="tile-sub">Kralja Petra I Karađorđevića 4</span></span><span class="arrow">→</span></div>
-      </a>
+    <div class="ss-hero-copy">
+      <span class="ss-kicker ss-hero-kicker">Inđija · street food · dostava</span>
+      <h1 class="ss-hero-title"><span class="ss-line"><span class="ss-l1">Ovde se</span></span><span class="ss-line"><span class="ss-l2">ne glumi.</span></span></h1>
+      <p class="ss-hero-lead">Klopa bez filozofiranja. Kućica, roštilj, ekipa i auto koji zna svaku ulicu u Inđiji.</p>
+      <div class="ss-hero-cta">
+        <a class="ss-btn ss-btn--cyan" href="tel:+381628303866"><span>Poruči telefonom</span><span class="ss-arrow" aria-hidden="true">→</span></a>
+        <a class="ss-link" href="#meni">Pogledaj meni<span class="ss-arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <div class="ss-hero-meta">
+        <span class="ss-pill ss-pill--live"><span class="dot" aria-hidden="true"></span>Dostava samo u Inđiji</span>
+        <span class="ss-pill ss-open" data-status hidden><span class="open-dot" aria-hidden="true"></span><span class="open-label">Sada otvoreno</span><span class="open-detail"></span></span>
+      </div>
     </div>
   </div>
+
+  <nav class="ss-index" aria-label="Brzi linkovi">
+    <a href="#meni" class="ss-index-item ss-index--cyan">
+      <span class="ss-index-thumb"><img src="assets/tile-meni.jpg" alt="" loading="lazy" width="320" height="180"></span>
+      <span class="ss-index-text"><span class="ss-index-no">01</span><span class="ss-index-title">Meni</span><span class="ss-index-sub">Šta danas ide iz kućice</span></span>
+      <span class="ss-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="kuvanje-na-gajbi/index.html" class="ss-index-item ss-index--pink">
+      <span class="ss-index-thumb"><img src="assets/gajba/kuvanje-event.jpg" alt="" loading="lazy" width="320" height="180"></span>
+      <span class="ss-index-text"><span class="ss-index-no">02</span><span class="ss-index-title">Kuvanje na gajbi</span><span class="ss-index-sub">Dolazimo kod tebe i kuvamo na licu mesta.</span></span>
+      <span class="ss-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#kontakt" class="ss-index-item ss-index--orange">
+      <span class="ss-index-thumb"><img src="assets/kucica-hero.jpg" alt="" loading="lazy" width="320" height="180"></span>
+      <span class="ss-index-text"><span class="ss-index-no">03</span><span class="ss-index-title">Kontakt</span><span class="ss-index-sub">Kralja Petra I Karađorđevića 4</span></span>
+      <span class="ss-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
 </section>
 
-<section id="meni" class="section">
-  <div class="section-head">
-    <h2 data-reveal>Meni</h2>
+<div class="ss-tapes" aria-hidden="true">
+  <div class="ss-tape ss-tape--cyan"><div class="ss-tape-track" data-dir="-1"><div class="ss-tape-copy"><span class="ss-tape-word">Roštilj je vruć</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Kućica radi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Auto je na putu</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Dostava u Inđiji</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Gladan? Dođi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Roštilj je vruć</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Kućica radi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Auto je na putu</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Dostava u Inđiji</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Gladan? Dođi</span><span class="ss-tape-star" aria-hidden="true"></span></div><div class="ss-tape-copy"><span class="ss-tape-word">Roštilj je vruć</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Kućica radi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Auto je na putu</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Dostava u Inđiji</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Gladan? Dođi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Roštilj je vruć</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Kućica radi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Auto je na putu</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Dostava u Inđiji</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Gladan? Dođi</span><span class="ss-tape-star" aria-hidden="true"></span></div></div></div>
+  <div class="ss-tape ss-tape--pink"><div class="ss-tape-track" data-dir="1"><div class="ss-tape-copy"><span class="ss-tape-word">Šangaj Street Food</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Inđija</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Ovde se ne glumi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Klopa bez filozofiranja</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Šangaj Street Food</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Inđija</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Ovde se ne glumi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Klopa bez filozofiranja</span><span class="ss-tape-star" aria-hidden="true"></span></div><div class="ss-tape-copy"><span class="ss-tape-word">Šangaj Street Food</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Inđija</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Ovde se ne glumi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Klopa bez filozofiranja</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Šangaj Street Food</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Inđija</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Ovde se ne glumi</span><span class="ss-tape-star" aria-hidden="true"></span><span class="ss-tape-word">Klopa bez filozofiranja</span><span class="ss-tape-star" aria-hidden="true"></span></div></div></div>
+</div>
+
+<section id="meni" class="ss-menu">
+  <div class="ss-menu-head">
+    <span class="ss-sec-no" data-ss-reveal="up">01 — Meni</span>
+    <h2 class="ss-menu-title" data-ss-reveal="mask"><span class="ss-line"><span>Meni</span></span></h2>
+    <p class="ss-menu-sub" data-ss-reveal="up">Šta danas ide iz kućice</p>
   </div>
-  <div class="tabs" role="tablist" aria-label="Meni">
-    <button type="button" class="tab is-active" data-tab="klopa" role="tab" aria-selected="true" aria-controls="panel-klopa">Klopa</button>
-    <button type="button" class="tab" data-tab="sosevi" role="tab" aria-selected="false" aria-controls="panel-sosevi">Sosevi i dodaci</button>
-    <button type="button" class="tab" data-tab="pice" role="tab" aria-selected="false" aria-controls="panel-pice">Piće</button>
+  <div class="ss-tabs" role="tablist" aria-label="Meni">
+    <button type="button" class="ss-tab is-active" data-tab="klopa" role="tab" id="tab-klopa" aria-selected="true" aria-controls="panel-klopa">Klopa <span class="ss-tab-count">12</span></button>
+    <button type="button" class="ss-tab" data-tab="sosevi" role="tab" id="tab-sosevi" aria-selected="false" aria-controls="panel-sosevi" tabindex="-1">Sosevi i dodaci</button>
+    <button type="button" class="ss-tab" data-tab="pice" role="tab" id="tab-pice" aria-selected="false" aria-controls="panel-pice" tabindex="-1">Piće</button>
   </div>
-  <div class="cards" id="panel-klopa" role="tabpanel">
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/01-sangaj-specijal.jpg" alt="Šangaj specijal" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+
+  <div class="ss-panel ss-dishes" id="panel-klopa" role="tabpanel" aria-labelledby="tab-klopa">
+      <article class="ss-dish ss-dish--feature" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/01-sangaj-specijal.jpg" alt="Šangaj specijal" width="1200" height="943" loading="eager" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">01</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">690<small>din</small></span></div>
           <h3>Šangaj specijal</h3>
           <p>Promenjivi specijalitet koji osvežavamo svakog meseca.</p>
-          <div class="card-foot"><span class="price">690 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/02-kobasica-sa-sirom.jpg" alt="Kobasica sa sirom" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/02-kobasica-sa-sirom.jpg" alt="Kobasica sa sirom" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">02</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">530<small>din</small></span></div>
           <h3>Kobasica sa sirom</h3>
           <p>Pavlaka, honey mustard, čips od crnog luka, kiseli krastavci, u kifli.</p>
-          <div class="card-foot"><span class="price">530 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/03-hrskava-piletina.jpg" alt="Hrskava piletina" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/03-hrskava-piletina.jpg" alt="Hrskava piletina" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">03</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">550<small>din</small></span></div>
           <h3>Hrskava piletina</h3>
           <p>Pileći file u karici od kornfleksa, semenki bundeve, oraha i crnog susama, ajoli sa crnim maslinama, zeleni miks, čeri, rozi sos, u tortilji ili kifli.</p>
-          <div class="card-foot"><span class="price">550 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/04-gurmanski-sis-na-kajmaku.jpg" alt="Gurmanski šiš na kajmaku" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/04-gurmanski-sis-na-kajmaku.jpg" alt="Gurmanski šiš na kajmaku" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">04</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">690<small>din</small></span></div>
           <h3>Gurmanski šiš na kajmaku</h3>
           <p>Od junećeg i svinjskog vrata, salata od crvenog luka, paradajza i peršuna, topljeni sir, u lepinji.</p>
-          <div class="card-foot"><span class="price">690 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/05-junece-smash-burger.jpg" alt="Juneći smash burger (double/triple)" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/05-junece-smash-burger.jpg" alt="Juneći smash burger (double/triple)" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">05</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">750 / 950<small>din</small></span></div>
           <h3>Juneći smash burger (double/triple)</h3>
           <p>Mleveni juneći vrat, slanina, zelena salata, čedar, džem od luka, čeri, kiseli krastavac, burger sos, u zemički, sa pomfritom.</p>
-          <div class="card-foot"><span class="price">750 / 950 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/06-cepkano-prase.jpg" alt="Cepkano prase" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/06-cepkano-prase.jpg" alt="Cepkano prase" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">06</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">640<small>din</small></span></div>
           <h3>Cepkano prase</h3>
           <p>Cepkana plećka u domaćem BBQ sosu, honey mustard sos, kiseli krastavac, ukiseljeni crveni luk, topljeni sir, u tostiranoj kifli.</p>
-          <div class="card-foot"><span class="price">640 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/07-junece-cevapi-na-kajmaku.jpg" alt="Juneći ćevapi na kajmaku" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/07-junece-cevapi-na-kajmaku.jpg" alt="Juneći ćevapi na kajmaku" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">07</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">690<small>din</small></span></div>
           <h3>Juneći ćevapi na kajmaku</h3>
           <p>10 ćevapa, šumadijski kajmak, crveni luk, tucana ljuta, u somunu.</p>
-          <div class="card-foot"><span class="price">690 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/08-pileca-kesadilja.jpg" alt="Pileća kesadilja" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/08-pileca-kesadilja.jpg" alt="Pileća kesadilja" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">08</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">460<small>din</small></span></div>
           <h3>Pileća kesadilja</h3>
           <p>Marinirani pileći file, Gauda, kukuruz šećerac, halapenjo majonez, u zapečenoj tortilji.</p>
-          <div class="card-foot"><span class="price">460 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/09-burito-sa-sampinjonima.jpg" alt="Burito sa šampinjonima (posno)" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/09-burito-sa-sampinjonima.jpg" alt="Burito sa šampinjonima (posno)" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">09</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">390<small>din</small></span></div>
           <h3>Burito sa šampinjonima (posno)</h3>
           <p>Namaz od krompira i kiselog krastavca, zeleni miks, kukuruz šećerac, grilovane pečurke, biljni sir, u tortilji.</p>
-          <div class="card-foot"><span class="price">390 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/10-klasicni-sangajac.jpg" alt="Klasični šangajac" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/10-klasicni-sangajac.jpg" alt="Klasični šangajac" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">10</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">430<small>din</small></span></div>
           <h3>Klasični šangajac</h3>
           <p>Sendvič u kifli, pavlaka, rozi sos, zeleni miks, čeri, pečenica, topljeni sir, topljeni čedar, kiseli krastavci.</p>
-          <div class="card-foot"><span class="price">430 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/11-chicken-royal.jpg" alt="Chicken royal" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/11-chicken-royal.jpg" alt="Chicken royal" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">11</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">690<small>din</small></span></div>
           <h3>Chicken royal</h3>
           <p>Marinirani pileći file sa pečurkama i slaninom, kačkavalj, čedar, honey mustard sos, zeleni miks, čeri, rozi sos, tortilja ili kifla.</p>
-          <div class="card-foot"><span class="price">690 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="card" data-reveal>
-        <div class="ph"><img src="assets/food/12-cezar-salata.jpg" alt="Cezar salata" loading="lazy" onerror="this.remove()"></div>
-        <div class="card-body">
-          <span class="kicker cyan">Klopa</span>
+      <article class="ss-dish" data-ss-reveal="dish">
+        <figure class="ss-dish-media"><img src="assets/food/12-cezar-salata.jpg" alt="Cezar salata" width="1200" height="943" loading="lazy" decoding="async"></figure>
+        <div class="ss-dish-body">
+          <div class="ss-dish-top"><span class="ss-dish-no">12</span><span class="ss-dish-cat">Klopa</span><span class="ss-price">580<small>din</small></span></div>
           <h3>Cezar salata</h3>
           <p>Marinirani pileći file, slanina, zelena salata, čeri, brusketi, cezar dresing, parmezan.</p>
-          <div class="card-foot"><span class="price">580 din</span><a class="btn-small" href="#kontakt">Poruči</a></div>
+          <a class="ss-dish-cta" href="#kontakt">Poruči<span class="ss-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
   </div>
-  <div class="sauces" id="panel-sosevi" role="tabpanel" hidden>
-        <div class="sauce"><span><span class="sauce-name">Pomfrit</span> <span class="sauce-note">200 g</span></span><span class="sauce-price">180</span></div>
-        <div class="sauce"><span><span class="sauce-name">Burger sos</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Honey mustard sos</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Rozi sos</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Ajoli sa crnim maslinama</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Halapenjo majonez</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Ljuti sos</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Topljeni čedar</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Cezar dresing</span></span><span class="sauce-price">80</span></div>
-        <div class="sauce"><span><span class="sauce-name">Dodatak sir</span></span><span class="sauce-price">80</span></div>
-    <span class="sauce-foot">Svi sosevi 50 ml</span>
+
+  <div class="ss-panel ss-list" id="panel-sosevi" role="tabpanel" aria-labelledby="tab-sosevi" hidden>
+    <div class="ss-list-head"><span class="ss-list-title">Sosevi i dodaci</span><span class="ss-list-note">Svi sosevi 50 ml</span></div>
+    <div class="ss-list-rows">
+        <div class="ss-row"><span class="ss-row-name">Pomfrit <span class="ss-row-note">200 g</span></span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">180</span></div>
+        <div class="ss-row"><span class="ss-row-name">Burger sos</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Honey mustard sos</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Rozi sos</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Ajoli sa crnim maslinama</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Halapenjo majonez</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Ljuti sos</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Topljeni čedar</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Cezar dresing</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+        <div class="ss-row"><span class="ss-row-name">Dodatak sir</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">80</span></div>
+    </div>
   </div>
-  <div class="sauces" id="panel-pice" role="tabpanel" hidden>
-    <div class="sauce"><span><span class="sauce-name">Espresso</span></span><span class="sauce-price">120</span></div>
-    <div class="sauce"><span><span class="sauce-name">Espresso sa mlekom</span></span><span class="sauce-price">120</span></div>
-    <div class="sauce"><span><span class="sauce-name">Produženi espresso</span></span><span class="sauce-price">120</span></div>
-    <div class="sauce"><span><span class="sauce-name">Dupli espresso</span></span><span class="sauce-price">240</span></div>
-    <div class="sauce"><span><span class="sauce-name">Coca-Cola</span> <span class="sauce-note">0,33 l</span></span><span class="sauce-price">140</span></div>
-    <div class="sauce"><span><span class="sauce-name">Fanta</span> <span class="sauce-note">0,33 l</span></span><span class="sauce-price">140</span></div>
-    <div class="sauce"><span><span class="sauce-name">Sprite</span> <span class="sauce-note">0,33 l</span></span><span class="sauce-price">140</span></div>
-    <div class="sauce"><span><span class="sauce-name">Fuze Tea</span></span><span class="sauce-price">140</span></div>
-    <div class="sauce"><span><span class="sauce-name">Joy multivitamin</span></span><span class="sauce-price">140</span></div>
-    <div class="sauce"><span><span class="sauce-name">Heineken</span> <span class="sauce-note">0,33 l</span></span><span class="sauce-price">180</span></div>
-    <div class="sauce"><span><span class="sauce-name">Rosa</span> <span class="sauce-note">0,5 l</span></span><span class="sauce-price">100</span></div>
-    <div class="sauce"><span><span class="sauce-name">Rosa gazirana</span></span><span class="sauce-price">100</span></div>
-    <span class="sauce-foot">Cene su u dinarima</span>
+
+  <div class="ss-panel ss-list" id="panel-pice" role="tabpanel" aria-labelledby="tab-pice" hidden>
+    <div class="ss-list-head"><span class="ss-list-title">Piće</span><span class="ss-list-note">Cene su u dinarima</span></div>
+    <div class="ss-list-rows">
+        <div class="ss-row"><span class="ss-row-name">Espresso</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">120</span></div>
+        <div class="ss-row"><span class="ss-row-name">Espresso sa mlekom</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">120</span></div>
+        <div class="ss-row"><span class="ss-row-name">Produženi espresso</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">120</span></div>
+        <div class="ss-row"><span class="ss-row-name">Dupli espresso</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">240</span></div>
+        <div class="ss-row"><span class="ss-row-name">Coca-Cola <span class="ss-row-note">0,33 l</span></span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">140</span></div>
+        <div class="ss-row"><span class="ss-row-name">Fanta <span class="ss-row-note">0,33 l</span></span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">140</span></div>
+        <div class="ss-row"><span class="ss-row-name">Sprite <span class="ss-row-note">0,33 l</span></span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">140</span></div>
+        <div class="ss-row"><span class="ss-row-name">Fuze Tea</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">140</span></div>
+        <div class="ss-row"><span class="ss-row-name">Joy multivitamin</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">140</span></div>
+        <div class="ss-row"><span class="ss-row-name">Heineken <span class="ss-row-note">0,33 l</span></span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">180</span></div>
+        <div class="ss-row"><span class="ss-row-name">Rosa <span class="ss-row-note">0,5 l</span></span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">100</span></div>
+        <div class="ss-row"><span class="ss-row-name">Rosa gazirana</span><span class="ss-row-dots" aria-hidden="true"></span><span class="ss-row-price">100</span></div>
+    </div>
   </div>
 </section>
 
-<section id="baza" class="baza">
-  <div class="baza-bg"></div><div class="baza-scrim"></div>
-  <div class="baza-copy">
-    <span class="script pink">naša baza</span>
-    <h2 data-reveal>Ovde se prave<br>majstorije.</h2>
+<section id="baza" class="ss-baza">
+  <div class="ss-baza-media" data-ss-reveal="wipe">
+    <img src="assets/kucica-hero.jpg" alt="Šangaj kućica i auto u Inđiji" loading="lazy" width="1920" height="1072">
+  </div>
+  <div class="ss-baza-card" data-ss-reveal="up">
+    <span class="ss-sec-no">02 — naša baza</span>
+    <h2 class="ss-h2"><span class="ss-line"><span>Ovde se prave</span></span><span class="ss-line"><span>majstorije.</span></span></h2>
     <p>Kućica u Kralja Petra I Karađorđevića 4. Palme na fasadi, dim iznad roštilja, red pred kućicom. Nema kuhinje u pozadini, sve se dešava pred tobom.</p>
-    <a class="btn-outline" href="#kontakt">Nađi nas</a>
+    <a class="ss-btn ss-btn--ink" href="#kontakt"><span>Nađi nas</span><span class="ss-arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<section id="novi-sad" class="section ns ns-center">
-  <div class="ns-glow"></div>
-  <div class="ns-inner">
-    <span class="script pink" data-reveal>uskoro</span>
-    <h2 data-reveal>Šangaj stiže<br><span>u Novi Sad.</span></h2>
-    <div class="ns-meta" data-reveal>
-      <div class="ns-meta-item"><span class="kicker cyan">Lokacija</span><span class="ph-text">klijent treba da pošalje</span></div>
-      <span class="ns-sep" aria-hidden="true"></span>
-      <div class="ns-meta-item"><span class="kicker cyan">Otvaranje</span><span class="ph-text">klijent treba da pošalje</span></div>
+<section id="novi-sad" class="ss-ns" data-ss-reveal="chroma">
+  <svg class="ss-ns-palm ss-ns-palm--a" aria-hidden="true"><use href="#ss-palm"/></svg>
+  <svg class="ss-ns-palm ss-ns-palm--b" aria-hidden="true"><use href="#ss-palm"/></svg>
+  <div class="ss-ns-inner">
+    <span class="ss-sec-no">03 — Novi Sad</span>
+    <span class="ss-sticker">uskoro</span>
+    <h2 class="ss-ns-title" data-ss-reveal="mask"><span class="ss-line"><span>Šangaj stiže</span></span><span class="ss-line"><span>u Novi Sad.</span></span></h2>
+    <div class="ss-ns-meta" data-ss-reveal="up">
+      <div class="ss-ns-item"><span class="ss-label">Lokacija</span><span class="ss-ph">klijent treba da pošalje</span></div>
+      <div class="ss-ns-item"><span class="ss-label">Otvaranje</span><span class="ss-ph">klijent treba da pošalje</span></div>
     </div>
   </div>
 </section>
 
-<section class="social">
-  <div class="social-left">
-    <span class="kicker cyan">Prati nas</span>
-    <a class="social-handle" href="https://instagram.com/sangajstreetfood" target="_blank" rel="noopener">@sangajstreetfood</a>
+<section class="ss-social" aria-label="Društvene mreže">
+  <div class="ss-social-left">
+    <span class="ss-kicker">Prati nas</span>
+    <a class="ss-social-handle" href="https://instagram.com/sangajstreetfood" target="_blank" rel="noopener" data-ss-reveal="up">@sangajstreetfood</a>
   </div>
-  <div class="social-icons">
-    <a class="icon icon-ig" href="https://instagram.com/sangajstreetfood" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
-    <a class="icon icon-tt" href="https://www.tiktok.com/@sangaj.street.food" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.5a5.9 5.9 0 0 0-.78-.05A5.75 5.75 0 1 0 16.6 15.2V8.4a6.7 6.7 0 0 0 4.1 1.38V6.62a3.9 3.9 0 0 1-2.9-1.3A4.1 4.1 0 0 1 16.6 2z"></path></svg></a>
-    <a class="icon icon-gajba" href="https://www.instagram.com/kuvanjenagajbi/" target="_blank" rel="noopener" aria-label="Kuvanje na gajbi, Instagram" title="Kuvanje na gajbi, Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg><span class="icon-tag">Kuvanje na gajbi</span></a>
+  <div class="ss-social-icons">
+    <a class="ss-icon" href="https://instagram.com/sangajstreetfood" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
+    <a class="ss-icon" href="https://www.tiktok.com/@sangaj.street.food" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.5a5.9 5.9 0 0 0-.78-.05A5.75 5.75 0 1 0 16.6 15.2V8.4a6.7 6.7 0 0 0 4.1 1.38V6.62a3.9 3.9 0 0 1-2.9-1.3A4.1 4.1 0 0 1 16.6 2z"></path></svg></a>
+    <a class="ss-icon ss-icon--wide" href="https://www.instagram.com/kuvanjenagajbi/" target="_blank" rel="noopener" aria-label="Kuvanje na gajbi, Instagram" title="Kuvanje na gajbi, Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg><span>Kuvanje na gajbi</span></a>
   </div>
 </section>
 
-<section id="na-gajbi" class="gajba-promo">
-  <div class="gp-grid">
-    <div class="gp-copy">
-      <span class="gp-kicker" data-reveal>Nova usluga · by Šangaj</span>
-      <h2 data-reveal>Kuvanje<br><span>na gajbi.</span></h2>
-      <p data-reveal>Ne moraš ti kod nas. Šangaj dolazi na tvoju lokaciju, pali roštilj i sprema klopu na licu mesta, pred tvojom ekipom.</p>
-      <div class="gp-actions" data-reveal>
-        <a class="gp-btn" href="kuvanje-na-gajbi/index.html">Saznaj više</a>
-        <a class="gp-btn ghost" href="kuvanje-na-gajbi/index.html#upit">Pošalji upit</a>
+<section id="na-gajbi" class="ss-gajba">
+  <div class="ss-gajba-grid">
+    <div class="ss-gajba-copy">
+      <span class="ss-gajba-kicker" data-ss-reveal="up">04 — Nova usluga · by Šangaj</span>
+      <h2 class="ss-gajba-title" data-ss-reveal="mask"><span class="ss-line"><span>Kuvanje</span></span><span class="ss-line"><span>na gajbi.</span></span></h2>
+      <p data-ss-reveal="up">Ne moraš ti kod nas. Šangaj dolazi na tvoju lokaciju, pali roštilj i sprema klopu na licu mesta, pred tvojom ekipom.</p>
+      <div class="ss-gajba-actions" data-ss-reveal="up">
+        <a class="ss-gbtn" href="kuvanje-na-gajbi/index.html"><span>Saznaj više</span><span class="ss-arrow" aria-hidden="true">→</span></a>
+        <a class="ss-gbtn ss-gbtn--ghost" href="kuvanje-na-gajbi/index.html#upit"><span>Pošalji upit</span></a>
       </div>
     </div>
-    <a class="gp-logo" href="kuvanje-na-gajbi/index.html" aria-label="Kuvanje na gajbi" data-reveal>
-      <img src="assets/gajba/logo-badge.png" alt="Kuvanje na gajbi, by Sangaj Street Food" loading="lazy" width="420" height="420">
-    </a>
+    <div class="ss-gajba-visual" data-ss-reveal="wipe">
+      <img class="ss-gajba-photo" src="assets/gajba/kuvanje-event.jpg" alt="Kuvanje na gajbi na događaju" loading="lazy" width="1254" height="1254">
+      <a class="ss-gajba-logo" href="kuvanje-na-gajbi/index.html" aria-label="Kuvanje na gajbi">
+        <img src="assets/gajba/logo-badge.png" alt="Kuvanje na gajbi, by Sangaj Street Food" loading="lazy" width="420" height="420">
+      </a>
+    </div>
   </div>
 </section>
 
-<section id="kontakt" class="section kontakt">
-  <div class="kontakt-grid">
-    <div class="kontakt-info">
-      <h2 data-reveal>Znaš gde smo</h2>
-      <div class="field"><span class="kicker cyan">Adresa</span><span class="addr">Kralja Petra I Karađorđevića 4, Inđija</span></div>
-      <div class="field"><span class="kicker cyan">Telefon</span><a class="phone" href="tel:+381628303866">+381 62 830 3866</a></div>
-      <div class="field">
-        <span class="kicker cyan">Radno vreme</span>
-        <div class="hours"><span>Pon – čet</span><span>09:00 – 23:00</span></div>
-        <div class="hours"><span>Pet – sub</span><span>09:00 – 00:00</span></div>
-        <div class="hours"><span>Nedelja</span><span>16:00 – 23:00</span></div>
+<section id="kontakt" class="ss-kontakt">
+  <div class="ss-kontakt-grid">
+    <div class="ss-kontakt-info">
+      <span class="ss-sec-no" data-ss-reveal="up">05 — Kontakt</span>
+      <h2 class="ss-h2 ss-kontakt-title" data-ss-reveal="mask"><span class="ss-line"><span>Znaš gde</span></span><span class="ss-line"><span>smo.</span></span></h2>
+      <div class="ss-field"><span class="ss-label">Adresa</span><span class="ss-addr">Kralja Petra I Karađorđevića 4, Inđija</span></div>
+      <div class="ss-field"><span class="ss-label">Telefon</span><a class="ss-phone" href="tel:+381628303866">+381 62 830 3866</a></div>
+      <div class="ss-field">
+        <span class="ss-label">Radno vreme</span>
+        <div class="ss-hours"><span>Pon – čet</span><span>09:00 – 23:00</span></div>
+        <div class="ss-hours"><span>Pet – sub</span><span>09:00 – 00:00</span></div>
+        <div class="ss-hours"><span>Nedelja</span><span>16:00 – 23:00</span></div>
       </div>
-      <div class="badge">Dostava samo u Inđiji</div>
+      <span class="ss-badge-strip">Dostava samo u Inđiji</span>
     </div>
-    <div class="kontakt-map">
+    <div class="ss-kontakt-map" data-ss-reveal="up">
       <div class="map-frame" data-map>
         <div class="map-fallback" aria-hidden="true">
           <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
@@ -328,33 +373,30 @@
         </div>
         <iframe title="Šangaj Street Food na Google mapi" data-src="https://maps.google.com/maps?q=%C5%A0angaj+Street+Food,+Kralja+Petra+I+Kara%C4%91or%C4%91evi%C4%87a+4,+22320+In%C4%91ija,+Srbija&amp;hl=sr&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
-      <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%A0angaj+Street+Food,+Kralja+Petra+I+Kara%C4%91or%C4%91evi%C4%87a+4,+22320+In%C4%91ija,+Srbija" target="_blank" rel="noopener">Otvori u Google Maps</a>
+      <a class="ss-btn ss-btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%A0angaj+Street+Food,+Kralja+Petra+I+Kara%C4%91or%C4%91evi%C4%87a+4,+22320+In%C4%91ija,+Srbija" target="_blank" rel="noopener"><span>Otvori u Google Maps</span><span class="ss-arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="footer-banner"><div class="footer-banner-scrim"></div></div>
-  <div class="footer-body">
-    <div class="footer-cols">
-      <div class="fcol"><span class="kicker yellow">Baza</span><span>Kralja Petra I Karađorđevića 4</span><span>Inđija</span></div>
-      <div class="fcol"><span class="kicker yellow">Poruči</span><a href="tel:+381628303866">+381 62 830 3866</a><span>Dostava samo u Inđiji</span></div>
-      <div class="fcol"><span class="kicker yellow">Radno vreme</span><span class="open-pill" data-status hidden><span class="open-dot" aria-hidden="true"></span><span class="open-label">Sada otvoreno</span><span class="open-detail"></span></span><span>Pon – čet · 09:00 – 23:00</span><span>Pet – sub · 09:00 – 00:00</span><span>Nedelja · 16:00 – 23:00</span></div>
-      <div class="fcol">
-        <span class="kicker yellow">Prati</span>
-        <div class="footer-icons">
-          <a class="icon icon-ig small" href="https://instagram.com/sangajstreetfood" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
-          <a class="icon icon-tt small" href="https://www.tiktok.com/@sangaj.street.food" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.5a5.9 5.9 0 0 0-.78-.05A5.75 5.75 0 1 0 16.6 15.2V8.4a6.7 6.7 0 0 0 4.1 1.38V6.62a3.9 3.9 0 0 1-2.9-1.3A4.1 4.1 0 0 1 16.6 2z"></path></svg></a>
-        </div>
-        <a class="btn-outline tiny" href="#pocetna">Na početak</a>
+<footer class="ss-footer">
+  <div class="ss-footer-big" aria-hidden="true"><span class="ss-line"><span>Vidimo</span></span><span class="ss-line"><span>se.</span></span></div>
+  <div class="ss-footer-cols">
+    <div class="ss-fcol"><span class="ss-flabel">Baza</span><span>Kralja Petra I Karađorđevića 4</span><span>Inđija</span></div>
+    <div class="ss-fcol"><span class="ss-flabel">Poruči</span><a href="tel:+381628303866">+381 62 830 3866</a><span>Dostava samo u Inđiji</span></div>
+    <div class="ss-fcol"><span class="ss-flabel">Radno vreme</span><span class="ss-pill ss-open" data-status hidden><span class="open-dot" aria-hidden="true"></span><span class="open-label">Sada otvoreno</span><span class="open-detail"></span></span><span>Pon – čet · 09:00 – 23:00</span><span>Pet – sub · 09:00 – 00:00</span><span>Nedelja · 16:00 – 23:00</span></div>
+    <div class="ss-fcol">
+      <span class="ss-flabel">Prati</span>
+      <div class="ss-footer-icons">
+        <a class="ss-icon ss-icon--sm" href="https://instagram.com/sangajstreetfood" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
+        <a class="ss-icon ss-icon--sm" href="https://www.tiktok.com/@sangaj.street.food" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.5a5.9 5.9 0 0 0-.78-.05A5.75 5.75 0 1 0 16.6 15.2V8.4a6.7 6.7 0 0 0 4.1 1.38V6.62a3.9 3.9 0 0 1-2.9-1.3A4.1 4.1 0 0 1 16.6 2z"></path></svg></a>
       </div>
     </div>
-    <div class="footer-bottom"><span class="script yellow">vidimo se</span><span class="copy">© 2026 Šangaj Street Food · Inđija</span></div>
   </div>
+  <div class="ss-footer-bottom"><span>© 2026 Šangaj Street Food · Inđija</span><a class="ss-link ss-link--ink" href="#pocetna">Na početak<span class="ss-arrow" aria-hidden="true">↑</span></a></div>
 </footer>
 
-<a class="m-order" id="mOrder" href="tel:+381628303866" aria-hidden="true" tabindex="-1"><span>Poruči</span><span class="m-order-num">062 830 3866</span></a>
+<a class="ss-m-order" id="mOrder" href="tel:+381628303866" aria-hidden="true" tabindex="-1"><span>Poruči</span><span class="ss-m-order-num">062 830 3866</span></a>
 
-<script src="js/script.js"></script>
+<script src="js/sangaj.js"></script>
 </body>
 </html>
