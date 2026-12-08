@@ -37,3 +37,22 @@
     });
   });
 })();
+
+/* lepljiva navigacija: pojavi se posle zaglavlja, sa povratkom na Šangaj */
+(function () {
+  var bar = document.getElementById("gSticky");
+  if (!bar) return;
+  var tick = false;
+  function update() {
+    tick = false;
+    var on = (window.scrollY || 0) > 420;
+    if (on === bar.classList.contains("is-on")) return;
+    bar.classList.toggle("is-on", on);
+    bar.setAttribute("aria-hidden", on ? "false" : "true");
+    if (on) bar.removeAttribute("inert"); else bar.setAttribute("inert", "");
+  }
+  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  var b = bar.querySelector(".g-sticky-burger"), main = document.getElementById("burger");
+  if (b && main) b.addEventListener("click", function () { main.click(); });
+})();

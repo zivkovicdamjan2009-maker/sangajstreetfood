@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   var doc = document.documentElement;
-  var RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  // Animacije su deo identiteta sajta: podešavanje sistema "smanji pokret" se namerno ne primenjuje.
+  var RM = { matches: false };
   var DESK = window.matchMedia ? window.matchMedia("(min-width: 900px)") : { matches: true };
 
   /* ---------- status otvoreno / zatvoreno ---------- */
@@ -96,43 +97,26 @@
   /* ---------- mobilni meni ---------- */
   function initDrawer() {
     var drawer = document.getElementById("drawer");
-    var open = document.getElementById("burger");
+    var openers = Array.prototype.slice.call(document.querySelectorAll("[data-drawer-open]"));
     var close = document.getElementById("drawerClose");
-    if (!drawer || !open) return;
+    if (!drawer || !openers.length) return;
+    var last = openers[0];
     function set(on) {
       drawer.classList.toggle("is-open", on);
       drawer.setAttribute("aria-hidden", on ? "false" : "true");
-      open.setAttribute("aria-expanded", on ? "true" : "false");
+      openers.forEach(function (o) { o.setAttribute("aria-expanded", on ? "true" : "false"); });
       document.body.style.overflow = on ? "hidden" : "";
       if (on && close) setTimeout(function () { close.focus(); }, 60);
-      if (!on) open.focus({ preventScroll: true });
+      if (!on && last) last.focus({ preventScroll: true });
     }
-    open.addEventListener("click", function () { set(true); });
+    openers.forEach(function (o) { o.addEventListener("click", function () { last = o; set(true); }); });
     if (close) close.addEventListener("click", function () { set(false); });
     drawer.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () { drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true"); open.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; });
+      a.addEventListener("click", function () { drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true"); openers.forEach(function (o) { o.setAttribute("aria-expanded", "false"); }); document.body.style.overflow = ""; });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drawer.classList.contains("is-open")) set(false); });
   }
 
-  /* ---------- hero video ---------- */
-  function initVideo() {
-    var v = document.getElementById("heroVideo");
-    var b = document.getElementById("videoToggle");
-    if (!v) return;
-    v.muted = true;
-    function setBtn(paused) {
-      if (!b) return;
-      b.setAttribute("aria-pressed", paused ? "true" : "false");
-      b.setAttribute("aria-label", paused ? "Pusti video" : "Pauziraj video");
-    }
-    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { setBtn(true); }); }
-    if (RM.matches) { v.removeAttribute("autoplay"); v.pause(); setBtn(true); }
-    else if (v.readyState >= 2) play(); else v.addEventListener("loadeddata", play, { once: true });
-    v.addEventListener("pause", function () { setBtn(true); });
-    v.addEventListener("play", function () { setBtn(false); });
-    if (b) b.addEventListener("click", function () { if (v.paused) play(); else v.pause(); });
-  }
 
   /* ---------- trake koje reaguju na brzinu skrola ---------- */
   var tapes = [];
@@ -175,49 +159,165 @@
     requestAnimationFrame(loop);
   }
 
-  /* ---------- izlaz iz hera pri skrolu (desktop) ---------- */
-  var hero, l1, l2, frame, badge, heroTick = false;
-  function heroExit() {
-    heroTick = false;
-    if (!hero) return;
-    if (!DESK.matches || RM.matches) {
-      [l1, l2, frame, badge].forEach(function (e) { if (e) e.style.transform = ""; });
-      return;
-    }
-    var r = hero.getBoundingClientRect();
-    if (r.bottom < 0) return;
-    var p = Math.min(1, Math.max(0, -r.top / (r.height * 0.9)));
-    if (l1) l1.style.transform = "translate3d(" + (-p * 7) + "vw,0,0)";
-    if (l2) l2.style.transform = "translate3d(" + (p * 7) + "vw,0,0)";
-    if (frame) frame.style.transform = "scale(" + (1 - p * 0.04).toFixed(4) + ")";
-    if (badge) badge.style.transform = "rotate(" + (p * 90).toFixed(1) + "deg) translateY(" + (p * 40).toFixed(1) + "px)";
-  }
-  function initHeroExit() {
-    hero = document.getElementById("pocetna");
-    l1 = document.querySelector(".ss-hero-title .ss-line:nth-child(1)");
-    l2 = document.querySelector(".ss-hero-title .ss-line:nth-child(2)");
-    frame = document.querySelector(".ss-hero-frame");
-    badge = document.querySelector(".ss-badge");
+  /* =====================================================================
+     THE SMASH DROP — jedan burger kroz scenu, vezan za poziciju skrola.
+     hero → iza kartica → ponovo vidljiv → iza menija. Ista pozicija skrola
+     uvek daje isto stanje; obrnuto skrolovanje ide istom putanjom nazad.
+     ===================================================================== */
+  var clamp = function (v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a || 0, v)); };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var ease = function (p) { p = clamp(p); var s = p * p * (3 - 2 * p); return p + (s - p) * 0.6; };
+
+  var scene, anchor, smash, cards, tapesZone, menu, l1, l2, sticky, dock;
+  var M = null, framePending = false, lastState = "";
+
+  function measure() {
+    if (!scene || !anchor || !smash) return;
+    var sr = scene.getBoundingClientRect();
+    var rel = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height }; };
+    var A = rel(anchor), C = rel(cards), T = rel(tapesZone), Mn = rel(menu);
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var sceneTop = sr.top + (window.scrollY || 0);
+    var mobile = vw < 900;
+    var W = A.w, H = A.w * 1101 / 1429;
+    smash.style.width = W + "px";
+    var c0 = { x: A.x + A.w / 2, y: A.y + A.h / 2 };
+    // ključne tačke (centar burgera, rotacija, skala) u koordinatama scene
+    var k = [];
+    k.push({ cx: c0.x, cy: c0.y, r: -3, s: 1 });                                        // 0 hero
+    var kCards = { cx: mobile ? vw * 0.52 : Math.min(c0.x, vw * 0.64), cy: C.y + C.h * 0.5, r: 6, s: mobile ? 0.82 : 0.72 };
+    k.push({ cx: lerp(c0.x, kCards.cx, 0.45) + vw * (mobile ? 0.02 : 0.05), cy: lerp(c0.y, kCards.cy, 0.42), r: 2, s: lerp(1, kCards.s, 0.5) }); // 1 odvajanje
+    k.push(kCards);                                                                      // 2 iza kartica
+    var sRe = mobile ? 0.86 : 0.62;
+    k.push({ cx: mobile ? vw * 0.5 : vw * 0.54, cy: T.y + Math.min(T.h * 0.42, T.h - H * sRe * 0.5 - 20), r: -2, s: sRe }); // 3 ponovo vidljiv
+    var sEnd = mobile ? 0.8 : 0.56;
+    k.push({ cx: mobile ? vw * 0.48 : vw * 0.47, cy: Mn.y + H * sEnd * 0.5 + 60, r: 10, s: sEnd }); // 4 iza menija
+    // pozicije skrola (dokument) za svaku ključnu tačku
+    var docY = function (y) { return y + sceneTop; };
+    var s2 = Math.max(80, docY(C.y + C.h * 0.5) - vh * 0.52);
+    var s3 = Math.max(s2 + 60, docY(T.y + T.h * 0.42) - vh * 0.5);
+    var s4 = Math.max(s3 + 60, docY(Mn.y) - vh * 0.42);
+    var s1 = s2 * 0.45;
+    var fEl = document.querySelector(".ss-footer");
+    M = { footTop: fEl ? fEl.getBoundingClientRect().top + (window.scrollY || 0) : 0, vh: vh, k: k, s: [0, s1, s2, s3, s4], W: W, H: H, sceneTop: sceneTop, menuDoc: docY(Mn.y), heroH: rel(document.getElementById("pocetna")).h, mobile: mobile };
+    smash.classList.add("is-ready");
+    lastState = "";
+    render();
   }
 
-  /* ---------- mobilno dugme Poruči ---------- */
-  var mOn = false;
-  function checkOrder() {
-    var b = document.getElementById("mOrder"), h = document.getElementById("pocetna");
-    if (!b || !h) return;
+  // vy = "vizuelni" skrol: glatko prati stvarni skrol, pa animacija nikad ne preskače
+  var footSun = null, lastFoot = "";
+  var vy = null, lastTs = 0, lastLag = 0, rootStyle = document.documentElement.style;
+  function render(ts) {
+    framePending = false;
+    if (!M) return;
     var y = window.scrollY || 0;
-    var end = h.offsetTop + h.offsetHeight - window.innerHeight * 0.35;
-    var on = mOn ? y >= 60 : y > end;
-    if (on === mOn) return;
-    mOn = on;
-    b.classList.toggle("is-on", on);
-    b.setAttribute("aria-hidden", on ? "false" : "true");
-    b.tabIndex = on ? 0 : -1;
-    document.body.classList.toggle("has-m-order", on);
+    ts = ts || performance.now();
+    var dt = lastTs ? Math.min(64, ts - lastTs) : 16.7;
+    lastTs = ts;
+    if (vy === null || Math.abs(y - vy) > window.innerHeight * 3) vy = y;   // skok (sidro, osvežavanje) — bez dugog klizanja
+    var base = M.mobile ? 0.14 : 0.2;
+    vy += (y - vy) * (1 - Math.pow(1 - base, dt / 16.7));
+    if (Math.abs(y - vy) < 0.25) vy = y;
+    var k = M.k, s = M.s, st, Y = vy;
+    if (Y >= s[4]) {
+      st = k[4];
+    } else {
+      var i = 0;
+      while (i < 3 && Y > s[i + 1]) i++;
+      var p = ease((Y - s[i]) / Math.max(1, s[i + 1] - s[i]));
+      var a = k[i], b = k[i + 1];
+      st = { cx: lerp(a.cx, b.cx, p), cy: lerp(a.cy, b.cy, p), r: lerp(a.r, b.r, p), s: lerp(a.s, b.s, p) };
+    }
+    var gone = Y > s[4] + window.innerHeight * 0.5;
+    var key = gone ? "gone" : st.cx.toFixed(2) + st.cy.toFixed(2) + st.r.toFixed(3) + st.s.toFixed(4);
+    if (key !== lastState) {
+      lastState = key;
+      smash.classList.toggle("is-gone", gone);
+      if (!gone) smash.style.transform = "translate3d(" + (st.cx - M.W / 2).toFixed(2) + "px," + (st.cy - M.H / 2).toFixed(2) + "px,0) rotate(" + st.r.toFixed(3) + "deg) scale(" + st.s.toFixed(4) + ")";
+    }
+    // kinetički razlaz naslova (isti glatki skrol)
+    if (l1 && l2) {
+      var q = clamp(Y / Math.max(1, M.heroH * 0.85));
+      var d = M.mobile ? 4 : 7;
+      l1.style.transform = q ? "translate3d(" + (-q * d).toFixed(3) + "vw,0,0)" : "";
+      l2.style.transform = q ? "translate3d(" + (q * d).toFixed(3) + "vw,0,0)" : "";
+    }
+    // sticky navigacija na desktopu posle scene
+    if (sticky) {
+      var on = y > M.menuDoc - 80;
+      if (on !== sticky.classList.contains("is-on")) {
+        sticky.classList.toggle("is-on", on);
+        sticky.setAttribute("aria-hidden", on ? "false" : "true");
+        if (on) sticky.removeAttribute("inert"); else sticky.setAttribute("inert", "");
+      }
+    }
+    // mobilni dok
+    if (dock) {
+      var heroEnd = M.sceneTop + M.heroH - window.innerHeight * 0.35;
+      var dOn = M.mobile && y > heroEnd;
+      if (dOn !== dock.classList.contains("is-on")) {
+        dock.classList.toggle("is-on", dOn);
+        dock.setAttribute("aria-hidden", dOn ? "false" : "true");
+        dock.querySelectorAll("a").forEach(function (a) { a.tabIndex = dOn ? 0 : -1; });
+        document.body.classList.toggle("has-m-order", dOn);
+      }
+    }
+    // footer: kružni logo izranja iza sekcije Kontakt (ista logika kao burger, obrnuto)
+    if (footSun && M.footTop) {
+      var fp = ease(clamp((Y + M.vh - M.footTop) / (M.vh * 0.8)));
+      var fk = fp.toFixed(4);
+      if (fk !== lastFoot) {
+        lastFoot = fk;
+        var inv = 1 - fp;
+        footSun.style.transform = fp >= 1 ? "" : "translate3d(" + (-18 * inv).toFixed(2) + "%," + (-95 * inv).toFixed(2) + "%,0) rotate(" + (-22 * inv).toFixed(2) + "deg) scale(" + (1 - 0.18 * inv).toFixed(4) + ")";
+      }
+    }
+    // blago "kašnjenje" sadržaja kroz ceo sajt (isti glatki skrol kao burger)
+    var lag = Math.max(-90, Math.min(90, y - vy));
+    if (Math.abs(lag - lastLag) > 0.05) { lastLag = lag; rootStyle.setProperty("--ss-lag", lag.toFixed(2) + "px"); }
+    if (vy !== y) scheduleRender(); else lastTs = 0;   // nastavi dok se ne smiri
+  }
+  function scheduleRender() { if (!framePending) { framePending = true; requestAnimationFrame(render); } }
+
+  function initScene() {
+    scene = document.getElementById("smashScene");
+    anchor = document.getElementById("smashAnchor");
+    smash = document.getElementById("smash");
+    cards = document.querySelector(".ss-index");
+    tapesZone = document.querySelector(".ss-tapes");
+    menu = document.getElementById("meni");
+    l1 = document.querySelector(".ss-hero-title .ss-line--top");
+    l2 = document.querySelector(".ss-hero-title .ss-line--bot");
+    sticky = document.getElementById("stickyNav");
+    dock = document.getElementById("mOrder");
+    footSun = document.getElementById("footSun");
+    if (!scene || !anchor || !smash || !cards || !tapesZone || !menu) return;
+    var mt = null;
+    var remeasure = function () { if (mt) cancelAnimationFrame(mt); mt = requestAnimationFrame(measure); };
+    measure();
+    var img = smash.querySelector("img");
+    if (img && !img.complete) img.addEventListener("load", remeasure, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+    window.addEventListener("load", remeasure);
+    window.addEventListener("resize", remeasure);
+    window.addEventListener("orientationchange", remeasure);
+    if ("ResizeObserver" in window) {
+      var ro = new ResizeObserver(remeasure);
+      [scene, document.getElementById("pocetna"), menu].forEach(function (el) { if (el) ro.observe(el); });
+    }
+    if (RM.addEventListener) RM.addEventListener("change", remeasure);
   }
 
   /* ---------- Google mapa ---------- */
+  function initMapGuard() {
+    var fr = document.querySelector("[data-map]");
+    if (!fr) return;
+    fr.addEventListener("click", function () { fr.classList.add("is-active"); });
+    fr.addEventListener("mouseleave", function () { fr.classList.remove("is-active"); });
+  }
   function initMap() {
+    initMapGuard();
     var f = document.querySelector("[data-map] iframe[data-src]");
     if (!f) return;
     // U Claude pregledu spoljne mape su blokirane: tamo ostaje stilizovana mapa.
@@ -226,10 +326,80 @@
     f.src = f.getAttribute("data-src");
   }
 
-  /* ---------- skrol ---------- */
+  /* =====================================================================
+     GLATKO SKROLOVANJE (točkić miša i trackpad). Dodir na telefonu ostaje
+     nativan (već je gladak), a animacije se na telefonu glačaju preko vy.
+     ===================================================================== */
+  var SS = { on: false, target: 0, cur: 0, running: false, last: 0, setY: -1 };
+  function maxScroll() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function ssLoop(ts) {
+    var dt = SS.last ? Math.min(64, ts - SS.last) : 16.7;
+    SS.last = ts;
+    SS.cur += (SS.target - SS.cur) * (1 - Math.pow(1 - 0.1, dt / 16.7));
+    if (Math.abs(SS.target - SS.cur) < 0.4) SS.cur = SS.target;
+    SS.setY = Math.round(SS.cur * 100) / 100;
+    window.scrollTo({ top: SS.cur, left: 0, behavior: "instant" });
+    if (SS.cur !== SS.target) requestAnimationFrame(ssLoop);
+    else { SS.running = false; SS.last = 0; }
+  }
+  function ssTo(y) {
+    SS.target = clamp(y, 0, maxScroll());
+    if (!SS.running) { SS.running = true; SS.cur = window.scrollY || 0; SS.last = 0; requestAnimationFrame(ssLoop); }
+  }
+  function canScrollInside(el, dy) {
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (el.scrollHeight > el.clientHeight + 1) {
+        var oy = getComputedStyle(el).overflowY;
+        if ((oy === "auto" || oy === "scroll") && ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0))) return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+  function initSmoothScroll() {
+    var fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (!fine) return;                       // telefoni/tableti: nativni dodir
+    SS.on = true;
+    document.documentElement.classList.add("ss-smooth");
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;                     // zum
+      if (document.body.style.overflow === "hidden") return;           // otvoren meni
+      var dy = e.deltaY;
+      if (Math.abs(e.deltaX) > Math.abs(dy)) return;                   // vodoravno (tabovi)
+      if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= window.innerHeight;
+      if (canScrollInside(e.target, dy)) return;
+      e.preventDefault();
+      if (!SS.running) SS.target = window.scrollY || 0;
+      ssTo(SS.target + dy);
+    }, { passive: false });
+    // tastatura, klizač, pretraga: prekini glatko klizanje i sinhronizuj
+    window.addEventListener("scroll", function () {
+      if (SS.running && Math.abs((window.scrollY || 0) - SS.setY) > 3) { SS.running = false; SS.target = SS.cur = window.scrollY || 0; }
+    }, { passive: true });
+    ["mousedown", "keydown", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        if (ev === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return;
+        SS.running = false;
+      }, { passive: true });
+    });
+    // unutrašnji linkovi (#meni, #kontakt…) idu istim glatkim kretanjem
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var id = a.getAttribute("href").slice(1);
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      e.preventDefault();
+      var sm = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (!SS.running) SS.target = window.scrollY || 0;
+      ssTo(el.getBoundingClientRect().top + (window.scrollY || 0) - sm);
+      if (history.replaceState) history.replaceState(null, "", "#" + id);
+    });
+  }
+
+  /* ---------- skrol: jedan listener ---------- */
   function onScroll() {
-    checkOrder();
-    if (!heroTick) { heroTick = true; requestAnimationFrame(heroExit); }
+    scheduleRender();
     if (tapesVisible) kick();
   }
 
@@ -239,14 +409,11 @@
     initReveal();
     initTabs();
     initDrawer();
-    initVideo();
     initTapes();
-    initHeroExit();
+    initScene();
+    initSmoothScroll();
     initMap();
-    checkOrder();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () { checkOrder(); heroExit(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden && tapesVisible) kick(); });
-    document.querySelectorAll('a[href="#pocetna"]').forEach(function (a) { a.addEventListener("click", function () { mOn = true; checkOrder(); }); });
   });
 })();
