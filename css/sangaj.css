@@ -596,10 +596,6 @@ html:not(.ss-js) .ss .ss-smash{display:none}
 /* jela: bez broja i kategorije, cena levo iznad naziva */
 .ss .ss-dish-top .ss-price{margin-left:0}
 
-/* glatko "kašnjenje" sadržaja pri skrolu (--ss-lag postavlja sangaj.js) */
-.ss .ss-menu-title,.ss .ss-h2,.ss .ss-ns-title,.ss .ss-gajba-title,.ss .ss-kontakt-title,.ss .ss-footer-big,.ss .ss-list-title,.ss .ss-social-handle{translate:0 calc(var(--ss-lag,0px) * .22)}
-.ss .ss-dish-media,.ss .ss-baza-media,.ss .ss-gajba-visual,.ss .map-frame{translate:0 calc(var(--ss-lag,0px) * .12)}
-.ss .ss-dish-body,.ss .ss-baza-card,.ss .ss-gajba-copy p,.ss .ss-ns-meta,.ss .ss-sticker{translate:0 calc(var(--ss-lag,0px) * .17)}
 /* mapa: točkić skroluje stranu dok se mapa ne klikne */
 .ss .map-frame:not(.is-active) iframe{pointer-events:none}
 
@@ -617,3 +613,50 @@ html:not(.ss-js) .ss .ss-smash{display:none}
 .ss .ss-footer-bottom .ss-link{padding:9px 16px;border:2px solid currentColor;border-radius:var(--ss-shape);background:none;transition:background .18s,color .18s,border-color .18s,transform .12s}
 .ss .ss-footer-bottom .ss-link:hover{background:var(--ss-paper);border-color:var(--ss-paper);color:var(--ss-ink)}
 .ss .ss-footer-bottom .ss-link:active{transform:scale(.97)}
+
+/* trake na telefonu: CSS animacija na kompozitoru */
+.ss .ss-tapes--css .ss-tape-track[data-dir="-1"]{animation:ss-tape-l 28s linear infinite}
+.ss .ss-tapes--css .ss-tape-track[data-dir="1"]{animation:ss-tape-r 32s linear infinite}
+@keyframes ss-tape-l{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes ss-tape-r{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+/* burger: sopstveni sloj, bez ponovnog crtanja dok se pomera */
+.ss .ss-smash{backface-visibility:hidden;contain:layout style}
+
+/* mobilni: manja kartica Naša baza, slika ostaje vidljiva */
+@media (max-width:899px){
+  .ss .ss-baza-media{aspect-ratio:4/3.2}
+  .ss .ss-baza-card{margin:-22px var(--ss-pad) 0 calc(var(--ss-pad) + 10px);padding:18px 18px 20px;gap:12px;box-shadow:-9px 9px 0 var(--ss-pink)}
+  .ss .ss-baza-card .ss-h2{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .ss .ss-baza-card p{font-size:.95rem;line-height:1.5}
+  .ss .ss-baza-card .ss-btn{min-height:46px;padding:11px 20px;font-size:14px}
+}
+
+/* footer posle uklanjanja dugmeta i nalepnice: naslov + telefon levo, sunce desno */
+.ss .ss-footer-stage{grid-template-rows:auto auto;row-gap:clamp(20px,2.4vw,36px);align-items:end}
+.ss .ss-footer-big{grid-column:1/8;grid-row:1}
+.ss .ss-fsun-wrap{grid-column:8/13;grid-row:1/3;align-self:center}
+.ss .ss-fphone{grid-column:1/8;grid-row:2;align-self:start;justify-self:start;display:inline-flex;flex-direction:column;gap:6px;color:var(--ss-gold);padding-left:.2em}
+.ss .ss-fphone-label{font-family:var(--ss-text);font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,240,220,.7)}
+.ss .ss-fphone-num{font-family:var(--ss-display);font-size:clamp(2.2rem,4.4vw,4.4rem);line-height:1;background:linear-gradient(var(--ss-pink),var(--ss-pink)) 0 92%/0 .14em no-repeat;transition:background-size .35s var(--e-wipe),color .15s}
+.ss .ss-fphone:hover .ss-fphone-num{background-size:100% .14em;color:var(--ss-paper)}
+@media (max-width:899px){
+  .ss .ss-footer-stage{display:grid;grid-template-columns:1fr;row-gap:14px}
+  .ss .ss-footer-big{grid-column:1;grid-row:1}
+  .ss .ss-fsun-wrap{grid-column:1;grid-row:2;width:78%;max-width:330px;justify-self:end;margin-top:-10vw}
+  .ss .ss-fphone{grid-column:1;grid-row:3;margin-top:-6vw;position:relative;z-index:1}
+  .ss .ss-fphone-num{font-size:clamp(2.2rem,11vw,3rem)}
+}
+
+/* hero bez kickera: naslov + burger staju u prvi ekran (skalira i po visini ekrana) */
+.ss .ss-hero-title{font-size:clamp(3.4rem,min(11.6vw,18svh),13.6rem)}
+.ss .ss-smash-anchor{width:min(46vw,66svh,820px);margin:-.29em auto -.33em}
+@media (max-width:899px){
+  .ss .ss-hero-title{font-size:clamp(2.7rem,15.4vw,6.6rem)}
+  .ss .ss-smash-anchor{width:min(100%,560px);margin:-5.5vw auto -6vw}
+}
+
+/* bez isprekidane linije ispod hero kartica + kraća zona do traka */
+.ss .ss-tapes::before{content:none}
+.ss .ss-tapes{height:clamp(200px,28svh,300px)}
+@media (max-width:899px){.ss .ss-tapes{height:clamp(170px,24svh,220px)}}
+.ss .ss-hero::before{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
